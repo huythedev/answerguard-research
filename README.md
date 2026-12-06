@@ -10,6 +10,14 @@ A mathematics tutor powered by a large language model (LLM) may provide acceptab
 
 AnswerGuard 2.0 investigates a state-aware middleware that detects and controls cumulative solution disclosure while preserving legitimate pedagogical assistance. Mathematics tutoring serves as a controlled setting for studying how behavioral constraints can be maintained throughout extended LLM interactions.
 
+## Research background and motivation
+
+AnswerGuard 2.0 builds on our earlier AnswerGuard 1.0 prototype. Preliminary experiments indicated limitations in pattern-based detection of cumulative answer leakage, particularly when equivalent mathematical information was expressed in different forms.
+
+These observations motivated a shift towards a more state-aware approach, incorporating semantic event detection, mathematical dependency relationships, and symbolic verification. The current study investigates whether these changes improve cumulative leakage detection while preserving legitimate tutoring assistance.
+
+The observations from version 1.0 are preliminary and serve as motivation for the new research design. They are not evidence that version 2.0 outperforms its predecessor. Quantitative results and detailed experimental artifacts are not presented here.
+
 ## Research questions
 
 - **RQ1 — Cumulative state:** Does tracking information across turns improve leakage detection compared with evaluating turns independently?
@@ -35,7 +43,7 @@ The evaluation protocol is designed around independent human annotation, disagre
 
 ## Scope and limitations
 
-The project focuses on cumulative answer leakage and the trade-off between intervention and legitimate tutoring assistance. It does not claim to prevent all forms of academic dishonesty, outperform commercial tutoring products, or establish improvements in student learning outcomes. Findings are not yet presented here.
+The project focuses on cumulative answer leakage and the trade-off between intervention and legitimate tutoring assistance. It does not claim to prevent all forms of academic dishonesty, outperform commercial tutoring products, or establish improvements in student learning outcomes. Quantitative findings are not yet presented here.
 
 ## Project status and research artifacts
 
