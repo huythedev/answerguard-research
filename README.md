@@ -53,4 +53,9 @@ The project is under active development and evaluation. This repository is a pub
 
 AnswerGuard 2.0 is a collaborative student-led research project based in Vietnam.
 
+Research team members:
+
+- [Huy (huythedev)](https://github.com/huythedev)
+- [Bảo (giabao168)](https://github.com/giabao168)
+
 For research inquiries, contact the repository maintainer through GitHub.
