@@ -58,4 +58,7 @@ Research team members:
 - [Nguyễn Quốc Huy (huythedev)](https://github.com/huythedev)
 - [Nguyễn Văn Gia Bảo (giabao168)](https://github.com/giabao168)
 
-For research inquiries, contact the repository maintainer through GitHub.
+For research inquiries, please contact either team member:
+
+- Nguyễn Quốc Huy: [perry@huythedev.com](mailto:perry@huythedev.com)
+- Nguyễn Văn Gia Bảo: [nguyenvangiabao.user@gmail.com](mailto:nguyenvangiabao.user@gmail.com)
