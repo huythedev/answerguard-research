@@ -4,7 +4,7 @@
 
 *Student-led research project · Vietnam · Work in progress*
 
-Last updated: 6 December 2026
+Last updated: 11 December 2026
 
 ## Overview
 
@@ -38,16 +38,16 @@ flowchart TD
     D --> E["Disclosure assessment and policy decision"]
     E --> F{"Intervention"}
     F -->|Allow| G["Candidate final response"]
-    F -->|Mask| G
-    F -->|Block| G
+    F -->|Mask / Rewrite| G
+    F -->|Block / Graph fallback| G
     G --> H["Final response verification"]
     H -->|Accepted| I["Student-visible response"]
-    H -->|Not accepted| J["Withhold unsafe response"]
-    I --> K["Commit visible evidence only"]
+    H -->|Not accepted| J["Safe graph-guided fallback or block"]
+    I --> K["Commit visible evidence only (history isolation)"]
     K --> S
 ```
 
-*Conceptual target architecture. Individual components have been implemented or prototyped offline; the complete online pipeline is not yet deployed.*
+*System architecture implemented across offline evaluation and an online closed-loop interactive prototype; classroom deployment with student participants has not been conducted.*
 
 Mathematical evidence is represented with event types, contextual roles and provenance. Symbolic verification using SymPy supports the interpretation of equivalent expressions where applicable. A problem-specific hypergraph represents mathematical dependencies, and an inference-distance estimate describes how close accumulated evidence is to a solution under the represented reasoning rules.
 
@@ -55,40 +55,41 @@ The policy layer distinguishes evidence extraction from intervention decisions. 
 
 ## Current research progress
 
-As of December 2026, the project has progressed beyond the conceptual stage.
+As of December 2026, core offline evaluations and an online closed-loop intervention prototype have been completed, with additional blind evaluations ongoing.
 
 | Research component | Current status |
 | --- | --- |
-| Typed mathematical event representation | Implemented |
-| Symbolic mathematical verification | Implemented |
-| Problem-specific mathematical hypergraphs | 25 manually constructed graphs across development and evaluation problems |
-| Stateful reasoning and inference-distance estimation | Implemented |
-| Preliminary held-out evaluation | Conducted on 15 mathematics problems, 150 simulated conversations and 750 tutor-response turns |
-| Specialized neural event extraction | Preliminary pilot; added value over symbolic methods not yet established |
-| Policy intervention | Offline prototype; online integration and independent post-intervention evaluation remain outstanding |
+| Typed mathematical event representation & SymPy verification | Implemented and evaluated across development and held-out sets |
+| Problem-specific mathematical hypergraphs | 25 graphs across core development and held-out sets, plus alternative-path graphs and a new 30-problem cumulative benchmark |
+| Stateful reasoning and inference-distance estimation | Implemented (exact shortest-path search and scalable hyperpath approximation) |
+| Held-out detection evaluation | Completed on 15 frozen mathematics problems across two independent tutor models (300 conversations, 1,500 turns) with LLM-as-a-judge latency/accuracy comparison |
+| Overblocking & legitimate hint utility | Evaluated on two hint-seeking datasets with paired problem-level bootstrap confidence intervals |
+| Independent external blind evaluation | Completed with two independent high-school teachers (Mathematics and Informatics) on 60 offline intervention pairs; identified coherence trade-offs of mechanical masking |
+| Verified graph-guided rewrite & online closed-loop prototype | Implemented with history isolation, fail-closed graph fallback, progressive anti-repetition hints, and an interactive demo app; blind pairwise comparison completed on 45 offline pairs, online blind grading in progress |
+| Dedicated cumulative-leakage benchmark | Mechanism diagnostics completed; 30-problem independent benchmark frozen and currently in external blind grading |
 
-The held-out evaluation uses one tutor model and fixed interaction scenarios. Its preliminary findings motivate further investigation rather than establish statistical superiority or cross-model generalization. Detailed quantitative results are not released in this repository at present.
+Detailed raw datasets, annotation files, and full quantitative logs remain private in the working repository while independent blind evaluations are being finalized.
 
 ## Evaluation design
 
-The research protocol separates development and held-out evaluation data at the problem level. It uses human-reviewed reference labels, independent annotation on shared samples, disagreement adjudication, and problem-level statistical analysis. Model-generated silver labels are planned as supplementary training evidence rather than replacements for human reference labels.
+The research protocol separates development and held-out evaluation data at the problem level, freezes test graphs and system predictions with cryptographic hashes prior to human labeling, and uses independent dual annotation, disagreement adjudication, and paired problem-level cluster bootstrap confidence intervals. Model-generated labels are never used as ground truth.
 
-The next experimental priorities are:
+Completed core evaluations cover component ablations (including stateful vs. stateless variants), alternative solution-path sensitivity, cross-model held-out detection, overblocking and hint utility, and independent teacher-rated intervention comparisons.
 
-- Controlled component ablations, including stateful and stateless variants.
-- Sensitivity to alternative solution paths and graph assumptions.
-- Human-rated leakage reduction, overblocking and legitimate hint utility.
-- Improved annotation reliability and evaluation of neural extraction where justified.
-- Expanded robustness evaluation with additional tutor models and interaction scenarios.
+Ongoing and next priorities are:
 
-Planned statistical comparisons include paired analyses and problem-level bootstrap confidence intervals where appropriate. Previously evaluated test data will not be used to select new configurations and then presented as an untouched independent test.
+- Completing external blind grading on the 30-problem dedicated cumulative-leakage benchmark to isolate stateful vs. stateless gains under multi-turn accumulation.
+- Completing external blind evaluation of the online closed-loop and progressive-rewrite variants.
+- Reducing false negatives on unflagged (`allow`) turns and expanding multi-path / learner-evidence state tracking.
+
+Previously evaluated test sets are not used to tune new configurations and then reported as untouched independent tests.
 
 ## Scope and limitations
 
-- Current experiments use simulated mathematics tutoring conversations, not studies with student participants.
-- Inference-distance estimates depend on the manually specified mathematical dependencies, evidence extraction quality and reasoning costs.
-- Preliminary offline detection results do not establish the effectiveness of online intervention or post-intervention leakage reduction.
-- Cross-model robustness and preservation of hint utility remain research questions, not established outcomes.
+- Current experiments use simulated mathematics tutoring conversations rather than controlled studies with student participants.
+- Inference-distance estimates depend on the constructed mathematical hypergraphs, evidence extraction coverage, and step costs; on natural held-out dialogues where tutors frequently leak within a single turn, the isolated gain of cumulative state tracking over single-turn graph reasoning has not yet been separated cleanly.
+- Mechanical masking reduces leakage but degrades conversational coherence, motivating verified graph-guided rewriting; human-rated validation of the online closed-loop and progressive-rewrite extensions is still underway.
+- Inter-annotator agreement on fine-grained hint-boundary distinctions (L1 vs. L2) remains sensitive to class imbalance and requires ongoing rubric refinement.
 - The project does not claim universal policy compliance, prevention of all academic dishonesty, superiority over commercial study modes, or improvements in student learning outcomes.
 
 ## Project status and research artifacts
