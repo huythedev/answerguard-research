@@ -4,7 +4,7 @@
 
 *Student-led research project · Vietnam · Work in progress*
 
-Last updated: 11 December 2026
+Last updated: 14 December 2026
 
 ## Overview
 
@@ -86,7 +86,7 @@ Previously evaluated test sets are not used to tune new configurations and then 
 
 ## Scope and limitations
 
-- Current experiments use simulated mathematics tutoring conversations rather than controlled studies with student participants.
+- Current experiments use simulated mathematics tutoring conversations rather than controlled studies with student participants, and the current design targets curated school problem banks where solution hypergraphs are prepared in advance (open-ended problems outside a curated bank are not yet covered).
 - Inference-distance estimates depend on the constructed mathematical hypergraphs, evidence extraction coverage, and step costs; on natural held-out dialogues where tutors frequently leak within a single turn, the isolated gain of cumulative state tracking over single-turn graph reasoning has not yet been separated cleanly.
 - Mechanical masking reduces leakage but degrades conversational coherence, motivating verified graph-guided rewriting; human-rated validation of the online closed-loop and progressive-rewrite extensions is still underway.
 - Inter-annotator agreement on fine-grained hint-boundary distinctions (L1 vs. L2) remains sensitive to class imbalance and requires ongoing rubric refinement.
