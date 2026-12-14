@@ -1,5 +1,7 @@
 # Answer Guard 2.0
 
+**Language:** English · [Tiếng Việt](README.vi.md)
+
 **Detecting and mitigating cumulative answer leakage in multi-turn LLM-based mathematics tutoring through stateful middleware**
 
 *Student-led research project · Vietnam · Work in progress*
